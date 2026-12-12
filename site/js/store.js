@@ -13,7 +13,7 @@ const KEYS = {
   backup: "fire-sim.backup.v1", // { exported }: when the plans were last exported to a file
 };
 // The three read before the page is drawn, by plain scripts that can't import them: js/ui/theme.js
-// and language.js (the settings), welcome.js (all three).
+// and language.js (the settings), welcome.js (all three). language-links.js writes the settings.
 export const PLANS_KEY = KEYS.plans;
 export const SESSION_KEY = KEYS.session;
 export const SETTINGS_KEY = KEYS.settings;

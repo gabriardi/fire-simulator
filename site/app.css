@@ -816,6 +816,9 @@ input[type="range"] {
 .site-foot a {
   color: var(--accent);
 }
+.doc .foot-langs {
+  margin-top: 6px;
+}
 /* Buy me a coffee (the footer, the guide): a little more visible than a link, in the yellow it's
    known by, the same in both themes. */
 :is(.site-foot, .help-entry) a.coffee {

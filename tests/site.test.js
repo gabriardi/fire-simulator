@@ -158,6 +158,35 @@ test("every page names its version in every language, and the sitemap lists them
   }
 });
 
+test("every page links to its version in every language, and the language followed is kept", () => {
+  // Search engines follow links, not the switch at the top: without these, a language's pages are
+  // only in the sitemap.
+  for (const page of FOLDERS.flatMap((f) => PAGES.map((p) => `${f}${p}`))) {
+    const src = read(page);
+    const here = /<link rel="canonical" href="([^"]+)"/.exec(src)[1];
+    const nav = /<nav class="foot-langs"[\s\S]*?<\/nav>/.exec(src);
+    assert.ok(nav, `${page} has the links`);
+    const links = [...nav[0].matchAll(/<a href="([^"]+)" hreflang="(\w+)"/g)];
+    const versions = [...src.matchAll(/<link rel="alternate" hreflang="(\w\w)" href="([^"]+)"/g)];
+    assert.equal(versions.length, LANGS.length);
+    assert.deepEqual(
+      links.map((m) => [m[2], new URL(m[1], here).href]),
+      versions.map((m) => [m[1], m[2]]),
+      `${page}: one link per language, to this same page`,
+    );
+  }
+  // The privacy notice has no modules: js/ui/language-links.js can't import the key from store.js.
+  const script = "js/ui/language-links.js";
+  assert.ok(read(script).includes(`"${SETTINGS_KEY}"`), `${script} writes SETTINGS_KEY`);
+  for (const folder of FOLDERS)
+    assert.ok(
+      read(`${folder}privacy.html`).includes(
+        `<script src="${folder ? "../" : ""}${script}"></script>`,
+      ),
+      `${folder}privacy.html loads ${script}`,
+    );
+});
+
 test("a language picked is followed before the page is drawn, in the languages the site has", () => {
   // js/ui/language.js runs before the page's modules, like theme.js: it can't import either.
   const src = read("js/ui/language.js");

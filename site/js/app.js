@@ -121,14 +121,20 @@ function wireTheme() {
 // the plan on screen, unsaved changes included, is kept (the session, in store.js).
 const ROOT = new URL("../", import.meta.url);
 function wireLanguage() {
+  const pick = (lang) => {
+    settings.lang = lang;
+    store.saveSettings(settings);
+    persistSession();
+  };
   const sel = $("#language");
   sel.value = LANG;
   sel.addEventListener("change", () => {
-    settings.lang = sel.value;
-    store.saveSettings(settings);
-    persistSession();
+    pick(sel.value);
     location.assign(new URL(sel.value === "en" ? "./" : `${sel.value}/`, ROOT));
   });
+  // The footer's links open the pages themselves.
+  for (const a of document.querySelectorAll(".foot-langs a"))
+    a.addEventListener("click", () => pick(a.hreflang));
 }
 
 function wire() {

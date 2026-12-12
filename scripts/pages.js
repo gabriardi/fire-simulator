@@ -31,6 +31,8 @@ const SITE_URL = /<link rel="canonical" href="([^"]+)"/.exec(read("index.html"))
 const isRelative = (url) => url !== "" && !/^([a-z][\w+.-]*:|\/|#)/i.test(url);
 /** A relative address of an English page, from the language's folder instead. */
 const fromFolder = (url) => (!isRelative(url) || OWN.has(url) ? url : `../${url}`);
+/** The address of a page in a given language (a link with an hreflang): always from the root. */
+const fromRoot = (url) => `../${url.replace(/^\.\//, "")}`;
 /** An absolute address on this site, in the language's folder. */
 const inFolder = (lang, url) =>
   url.startsWith(SITE_URL) ? `${SITE_URL}${lang}/${url.slice(SITE_URL.length)}` : url;
@@ -51,7 +53,8 @@ export function translatePage(file, lang, texts) {
     for (const a of ["src", "href"]) {
       if (!(a in spans) || (tag === "link" && attrs.rel === "canonical")) continue;
       const url = attrs[a].replace(/^js\/locales\/en\//, `js/locales/${lang}/`);
-      if (fromFolder(url) !== attrs[a]) edits.push([...spans[a], fromFolder(url)]);
+      const to = tag === "a" && attrs.hreflang ? fromRoot(url) : fromFolder(url);
+      if (to !== attrs[a]) edits.push([...spans[a], to]);
     }
     if (tag === "script" && attrs.type === "application/ld+json") {
       const close = src.indexOf("</script>", end);

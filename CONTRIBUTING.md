@@ -67,6 +67,7 @@ In `site/`:
 | `js/locales/de/`                                     | The German catalog: the same, and the texts of the pages (`pages.js`)                                |
 | `de/`                                                | The German pages, made from the English ones by `scripts/pages.js`: not edited by hand               |
 | `js/ui/language.js`                                  | Opens the simulator in the language picked, or else the browser's, before it's drawn                 |
+| `js/ui/language-links.js`                            | Keeps the language of the link followed at the foot of the privacy notice                            |
 | `js/help.js`                                         | The guide's sections, and the order of their cards                                                   |
 | `sw.js`, `manifest.webmanifest`                      | Offline use, installing as an app, and telling a page left open about a new version                  |
 | `vendor/`                                            | Plotly's cartesian bundle (charts)                                                                   |
@@ -192,8 +193,8 @@ and that the bundled Plotly is, byte for byte, the file published on npm for its
 
   A new language: add it to `LANGS` in `site/js/i18n.js` and `site/js/ui/language.js`, copy
   `site/js/locales/de/` to its own folder and translate it, run `npm run pages`, then add its
-  pages to `sw.js`, the `hreflang` links of both pages, `sitemap.xml` and the switch in
-  `site/index.html`. The tests say what's still missing.
+  pages to `sw.js`, the `hreflang` links of both pages and their footers' links, `sitemap.xml` and
+  the switch in `site/index.html`. The tests say what's still missing.
 
 - **The default currency** is `DEFAULT_CURRENCY` in `site/js/plan.js`.
 - **Plans are versioned** (`schema` in `site/js/plan.js`). Anything loaded from storage, a file or

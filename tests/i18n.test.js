@@ -219,7 +219,7 @@ const NOT_TEXT = new Set([
   "Portfolio mix",
   "Stress test",
   "Simulation",
-  // Keys, a selector.
+  // Keys, selectors.
   "ArrowDown",
   "ArrowUp",
   "Home",
@@ -228,6 +228,7 @@ const NOT_TEXT = new Set([
   "Enter",
   "Tab",
   "input, select, textarea",
+  ".foot-langs a",
   // An error the service worker catches itself, never shown (sw.js).
   "${…} can't be read",
   // Plotly's English texts, the keys of its dictionary of translations (js/ui/charts.js).
